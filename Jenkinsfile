@@ -14,7 +14,7 @@
 //
 // VuforiaDemoWorkshop: uses the Vuforia built into Unity 2018.2 (Vuforia AR Support module,
 // which Unity only ships for the Windows and macOS editors), so it builds on the Windows agent.
-// Needs in UNITY_INSTALLS: 2018.2.17f1:88933597c842:vuforia-ar
+// Needs in UNITY_INSTALLS: 2018.2.21f1:a122f5dc316d:vuforia-ar
 // Linux64 and WebGL are left out: the Linux agent can't install the Vuforia module, and
 // Vuforia Engine doesn't run on Linux or WebGL players.
 def buildDir(String target, String buildType) {
@@ -26,7 +26,7 @@ pipeline {
   agent none
   environment {
     // Unity version of the project (ProjectSettings/ProjectVersion.txt)
-    UNITY_VERSION = '2018.2.17f1'
+    UNITY_VERSION = '2018.2.21f1'
     // Folder of the Unity project (the one with Assets and ProjectSettings),
     // relative to the repository root. '.' when the project is at the root.
     PROJECT_DIR = '.'
