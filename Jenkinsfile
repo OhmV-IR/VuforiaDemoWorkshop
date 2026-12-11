@@ -14,9 +14,12 @@
 //
 // VuforiaDemoWorkshop: uses the Vuforia built into Unity 2018.2 (Vuforia AR Support module,
 // which Unity only ships for the Windows and macOS editors), so it builds on the Windows agent.
-// Needs in UNITY_INSTALLS: 2018.2.21f1:a122f5dc316d:vuforia-ar
+// Needs in UNITY_INSTALLS: 2018.2.21f1:a122f5dc316d:vuforia-ar,android
 // Linux64 and WebGL are left out: the Linux agent can't install the Vuforia module, and
 // Vuforia Engine doesn't run on Linux or WebGL players.
+// Android also needs an Android SDK (platform and build-tools for API 24 to 28) and JDK 8 on
+// the Windows agent, with ANDROID_SDK_ROOT and JAVA_HOME set. The agent image has neither the
+// android module nor the SDK yet, so the Android cell fails until jenkins-images adds them.
 def buildDir(String target, String buildType) {
   def projectPrefix = (env.PROJECT_DIR == '.') ? '' : "${env.PROJECT_DIR}/"
   return "${projectPrefix}Builds/${target}/${buildType}"
@@ -75,9 +78,12 @@ pipeline {
       matrix {
         axes {
           axis {
-            // Unity -buildTarget names supported by CommandLineBuild.cs
+            // Unity -buildTarget names.
+            // Win64 builds the webcam preview; Android builds the workshop demo for phones.
+            // The Android cell needs the android module and an Android SDK and JDK 8 on
+            // the agent, which the agent image doesn't have yet (see the header).
             name 'TARGET'
-            values 'Win64'
+            values 'Win64', 'Android'
           }
           axis {
             // Add 'Development' to also build development players
